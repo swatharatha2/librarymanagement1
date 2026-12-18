@@ -1,0 +1,9 @@
+{% extends "auth.html" %}{% block title %}Sign in{% endblock %}{% block form %}
+<h1>Welcome back</h1><p>Sign in to manage your library.</p>
+<form method="post">
+  <label>Email<input type="email" name="email" required></label>
+  <label>Password<input type="password" name="password" required></label>
+  <button class="button primary" type="submit">Sign in</button>
+</form>
+<p class="auth-switch">New to the library? <a href="{{ url_for('register') }}">Create an account</a></p>
+{% endblock %}

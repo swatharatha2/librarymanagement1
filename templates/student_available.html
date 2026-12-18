@@ -1,0 +1,4 @@
+{% extends "student_base.html" %}{% block title %}Available Books{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">CATALOG</span><h1>Available books</h1></div></div>
+<div class="book-grid">{% for book in books %}<article class="card book-card"><span class="category">{{ book.category or 'General' }}</span><h2>{{ book.title }}</h2><p>{{ book.author }}</p><strong>{{ book.available }} available</strong></article>{% else %}<div class="card empty">No books are currently available.</div>{% endfor %}</div>
+{% endblock %}

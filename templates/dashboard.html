@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">OVERVIEW</span><h1>Library dashboard</h1><p>Today’s library activity at a glance.</p></div></div>
+<div class="stats">
+  <div class="card stat"><span>Total copies</span><strong>{{ totals.total_copies }}</strong></div>
+  <div class="card stat"><span>Available copies</span><strong>{{ totals.available_copies }}</strong></div>
+  <div class="card stat"><span>Active loans</span><strong>{{ loans }}</strong></div>
+  <div class="card stat"><span>Students</span><strong>{{ students }}</strong></div>
+</div>
+<div class="card">
+  <div class="card-head"><div><h2>Active loans</h2><p>Recently issued books</p></div><a class="text-link" href="{{ url_for('issue') }}">Manage →</a></div>
+  {% if recent %}<div class="table-wrap"><table><thead><tr><th>Book</th><th>Student</th><th>Issued</th><th>Due</th></tr></thead><tbody>
+  {% for row in recent %}<tr><td>{{ row.title }}</td><td>{{ row.name }}</td><td>{{ row.issue_date }}</td><td>{{ row.due_date }}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty">No active loans.</div>{% endif %}
+</div>{% endblock %}

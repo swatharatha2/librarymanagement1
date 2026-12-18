@@ -1,0 +1,12 @@
+{% extends "student_base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ACCOUNT</span><h1>My profile</h1></div></div>
+<div class="card contact-card"><form method="post" class="form-stack">
+  <label>Name<input name="name" value="{{ profile.name }}" maxlength="150" required></label>
+  <label>Student number<input value="{{ profile.student_number }}" readonly></label>
+  <label>Email<input value="{{ profile.email or '' }}" readonly></label>
+  <label>Phone<input name="phone" value="{{ profile.phone or '' }}" maxlength="30"></label>
+  <button class="button primary" type="submit">Update profile</button>
+</form></div>
+{% endblock %}

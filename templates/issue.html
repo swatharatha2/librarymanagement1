@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Issue & Returns{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">CIRCULATION</span><h1>Issue & return books</h1></div></div>
+<div class="layout issue-layout">
+<div class="card"><h2>Issue a book</h2><form method="post" class="form-stack">
+<label>Available book<select name="book_id" required>{% for book in available_books %}<option value="{{ book.id }}">{{ book.title }}</option>{% endfor %}</select></label>
+<label>Student<select name="student_id" required>{% for student in students %}<option value="{{ student.id }}">{{ student.name }} ({{ student.student_number }})</option>{% endfor %}</select></label>
+<label>Due date<input type="date" name="due_date"></label><button class="button primary" type="submit">Issue book</button></form></div>
+<div class="card table-card"><div class="card-head"><h2>Active loans</h2></div><div class="table-wrap"><table><thead><tr><th>Book</th><th>Student</th><th>Due</th><th>Action</th></tr></thead><tbody>
+{% for loan in loans %}<tr><td>{{ loan.title }}</td><td>{{ loan.name }}</td><td>{{ loan.due_date }}</td><td><form method="post" action="{{ url_for('returns') }}"><input type="hidden" name="issue_id" value="{{ loan.id }}"><button class="link" type="submit">Return</button></form></td></tr>{% else %}<tr><td colspan="4">No active loans.</td></tr>{% endfor %}
+</tbody></table></div></div></div>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "student_base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">STUDENT PORTAL</span><h1>My library dashboard</h1><p>View your loans and discover available books.</p></div></div>
+<div class="stats">
+  <div class="card stat"><span>Active loans</span><strong>{{ active_loans }}</strong></div>
+  <div class="card stat"><span>Returned books</span><strong>{{ returned }}</strong></div>
+  <div class="card stat"><span>Available titles</span><strong>{{ available }}</strong></div>
+</div>
+<div class="card">
+  <div class="card-head"><div><h2>My borrowing history</h2><p>Current and previous loans</p></div></div>
+  {% if loans %}<div class="table-wrap"><table><thead><tr><th>Book</th><th>Issued</th><th>Due</th><th>Status</th></tr></thead><tbody>
+  {% for loan in loans %}<tr><td>{{ loan.title }}</td><td>{{ loan.issue_date }}</td><td>{{ loan.due_date }}</td><td><span class="badge">{{ loan.status }}</span></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty">You have no borrowing history.</div>{% endif %}
+</div>
+{% endblock %}

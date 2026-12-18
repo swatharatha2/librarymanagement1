@@ -1,0 +1,18 @@
+{% extends "student_base.html" %}
+{% block title %}My Reservations{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">RESERVATIONS</span><h1>My reservations</h1><p>Request available books and manage pending requests.</p></div></div>
+<div class="layout">
+  <div class="card"><h2>Request a book</h2><form method="post" class="form-stack">
+    <label>Available book<select name="book_id" required>{% for book in available_books %}<option value="{{ book.id }}">{{ book.title }}</option>{% endfor %}</select></label>
+    <button class="button primary" type="submit">Reserve</button>
+  </form></div>
+  <div class="card table-card"><div class="card-head"><h2>My requests</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Book</th><th>Status</th><th>Requested</th><th>Action</th></tr></thead><tbody>
+    {% for reservation in reservations %}<tr><td>{{ reservation.title }}</td><td><span class="badge">{{ reservation.status }}</span></td><td>{{ reservation.created_at }}</td><td>
+      {% if reservation.status == 'pending' %}<form method="post" action="{{ url_for('cancel_reservation', reservation_id=reservation.id) }}"><button class="link danger" type="submit">Cancel</button></form>{% else %}-{% endif %}
+    </td></tr>{% else %}<tr><td colspan="4">No reservations.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+{% endblock %}

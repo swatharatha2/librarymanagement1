@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Students{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">MEMBERS</span><h1>Student management</h1></div></div>
+<div class="layout">
+<div class="card"><h2>{{ 'Edit student' if edit_student else 'Add student' }}</h2><form method="post" class="form-stack">
+<input type="hidden" name="action" value="{{ 'update' if edit_student else 'add' }}"><input type="hidden" name="id" value="{{ edit_student.id if edit_student else '' }}">
+<label>Name<input name="name" value="{{ edit_student.name if edit_student else '' }}" required></label><label>Student number<input name="student_number" value="{{ edit_student.student_number if edit_student else '' }}" required></label><label>Email<input type="email" name="email" value="{{ edit_student.email if edit_student and edit_student.email else '' }}"></label><label>Phone<input name="phone" value="{{ edit_student.phone if edit_student and edit_student.phone else '' }}"></label><button class="button primary" type="submit">Save student</button></form></div>
+<div class="card table-card"><div class="card-head"><h2>Students</h2></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Number</th><th>Email</th><th>Action</th></tr></thead><tbody>
+{% for student in students %}<tr><td>{{ student.name }}</td><td>{{ student.student_number }}</td><td>{{ student.email or '-' }}</td><td><a class="link" href="{{ url_for('students', edit=student.id) }}">Edit</a>
+<form method="post" data-sensitive class="inline-form"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ student.id }}"><button class="link danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="4">No students found.</td></tr>{% endfor %}
+</tbody></table></div></div></div>{% endblock %}

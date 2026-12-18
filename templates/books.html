@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Books{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">CATALOG</span><h1>Books management</h1></div></div>
+<div class="layout">
+<div class="card"><div class="card-head"><h2>{{ 'Edit book' if request.args.get('edit') else 'Add a book' }}</h2></div>
+<form method="post" class="form-grid">
+  <input type="hidden" name="action" value="{{ 'update' if edit_book else 'add' }}"><input type="hidden" name="id" value="{{ edit_book.id if edit_book else '' }}">
+  <label>Title<input name="title" value="{{ edit_book.title if edit_book else '' }}" required></label><label>Author<input name="author" value="{{ edit_book.author if edit_book else '' }}" required></label>
+  <label>ISBN<input name="isbn" value="{{ edit_book.isbn if edit_book and edit_book.isbn else '' }}"></label><label>Category<input name="category" value="{{ edit_book.category if edit_book and edit_book.category else '' }}"></label>
+  <label>Quantity<input type="number" name="quantity" min="1" value="{{ edit_book.quantity if edit_book else 1 }}" required></label>
+  <label class="span">Description<textarea name="description" rows="3">{{ edit_book.description if edit_book and edit_book.description else '' }}</textarea></label>
+  <button class="button primary span" type="submit">Save book</button>
+</form></div>
+<div class="card table-card"><div class="card-head"><h2>Catalog</h2><form method="get" class="inline-search"><input name="q" value="{{ query }}" placeholder="Search books"><button class="button" type="submit">Search</button></form></div>
+<div class="table-wrap"><table><thead><tr><th>Title</th><th>Author</th><th>Available</th><th>Actions</th></tr></thead><tbody>
+{% for book in books %}<tr><td><strong>{{ book.title }}</strong><small>{{ book.category or 'General' }}</small></td><td>{{ book.author }}</td><td><span class="badge">{{ book.available }} / {{ book.quantity }}</span></td>
+<td><a class="link" href="{{ url_for('books', edit=book.id) }}">Edit</a>
+<form method="post" data-sensitive class="inline-form"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ book.id }}"><button class="link danger" type="submit">Delete</button></form></td></tr>{% else %}<tr><td colspan="4">No books found.</td></tr>{% endfor %}
+</tbody></table></div></div></div>{% endblock %}

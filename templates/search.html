@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Search{% endblock %}{% block content %}
+<div class="page-heading"><div><span class="eyebrow">CATALOG</span><h1>Search books</h1></div></div>
+<form class="card search-card" method="get"><input name="q" value="{{ query }}" placeholder="Title, author, ISBN or category" required><button class="button primary">Search</button></form>
+<div class="book-grid">{% for book in books %}<article class="card book-card"><span class="category">{{ book.category or 'General' }}</span><h2>{{ book.title }}</h2><p>{{ book.author }}</p><strong>{{ book.available }} available</strong></article>{% else %}{% if query %}<div class="card empty">No matching books found.</div>{% endif %}{% endfor %}</div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Reservations{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>All reservations</h1></div></div>
+<div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Number</th><th>Book</th><th>Status</th><th>Requested</th></tr></thead><tbody>
+{% for reservation in reservations %}<tr><td>{{ reservation.name }}</td><td>{{ reservation.student_number }}</td><td>{{ reservation.title }}</td><td><span class="badge">{{ reservation.status }}</span></td><td>{{ reservation.created_at }}</td></tr>{% else %}<tr><td colspan="5">No reservations.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

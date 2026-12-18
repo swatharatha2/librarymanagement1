@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Library Management{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">L</span><span>Northstar Library<small>Management</small></span></a>
+      <nav>
+        <a class="{{ 'active' if request.endpoint == 'dashboard' }}" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="{{ 'active' if request.endpoint == 'books' }}" href="{{ url_for('books') }}">Books</a>
+        <a class="{{ 'active' if request.endpoint == 'students' }}" href="{{ url_for('students') }}">Students</a>
+        <a class="{{ 'active' if request.endpoint in ['issue','returns'] }}" href="{{ url_for('issue') }}">Issue & Returns</a>
+        <a class="{{ 'active' if request.endpoint == 'admin_reservations' }}" href="{{ url_for('admin_reservations') }}">Reservations</a>
+        <a class="{{ 'active' if request.endpoint == 'available' }}" href="{{ url_for('available') }}">Available Books</a>
+        <a class="{{ 'active' if request.endpoint == 'search' }}" href="{{ url_for('search') }}">Search</a>
+        <a class="{{ 'active' if request.endpoint == 'contact' }}" href="{{ url_for('contact') }}">Contact</a>
+      </nav>
+      <a class="logout" href="{{ url_for('logout') }}">Sign out</a>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button><span>Library Management System</span><strong>{{ current_user }}</strong></header>
+      <section class="content">
+        {% with messages=get_flashed_messages(with_categories=true) %}
+          {% for category,message in messages %}<div class="alert {{ category }}">{{ message }}<button type="button" data-dismiss>×</button></div>{% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
